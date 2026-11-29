@@ -2,6 +2,10 @@
 
 A MySQL analysis of online retail transactions and a Power BI report for exploring sales, products, markets, and customer behavior.
 
+## Dashboard
+
+The report tracks gross sales, orders, customers, average order value, and repeat customer rate. It shows monthly sales, the top five products, sales by country and hour, customer retention, and RFM segments. Month and country slicers filter the report.
+
 ## MySQL project
 
 Use MySQL 8.0 and run the scripts in order against a fresh `retail_analytics` schema.
