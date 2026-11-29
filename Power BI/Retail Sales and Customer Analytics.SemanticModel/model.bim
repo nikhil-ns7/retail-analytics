@@ -1,0 +1,255 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"CsvPath\",\"Sales\",\"RFM\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-GB",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "CsvPath",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]",
+        "kind": "m",
+        "lineageTag": "950737cf-a098-4eae-8dff-e2747c0f6432"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "InvoiceNo",
+            "dataType": "string",
+            "lineageTag": "08439c9e-06d7-4b62-9c6f-c796e1b2fad0",
+            "sourceColumn": "InvoiceNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StockCode",
+            "dataType": "string",
+            "lineageTag": "14a60558-2414-425b-8b13-de0783be42e1",
+            "sourceColumn": "StockCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "lineageTag": "9770d0d6-dd34-4abc-ba7d-8b94f923ca02",
+            "sourceColumn": "Description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "lineageTag": "85a974b4-c952-4c72-a2ad-cfd34b604ab0",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InvoiceDate",
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd HH:mm",
+            "lineageTag": "80b50649-5525-4f69-adc4-ff33078aa960",
+            "sourceColumn": "InvoiceDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "UnitPrice",
+            "dataType": "decimal",
+            "lineageTag": "cd2f6c6d-4ef1-49e3-a156-b2e1c720f959",
+            "sourceColumn": "UnitPrice",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "lineageTag": "368d937d-f1d9-42cc-b91e-8a74f3b29f92",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "lineageTag": "6984ea69-6e8f-474f-906c-a31e633c2cd6",
+            "sourceColumn": "Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sales amount",
+            "dataType": "decimal",
+            "lineageTag": "5ba07eae-063c-42bb-a4f2-2f424224a7f2",
+            "sourceColumn": "Sales amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "lineageTag": "0be272b8-47d2-45b2-b012-338f51484271",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Hour",
+            "dataType": "int64",
+            "lineageTag": "49be3709-0bf4-427f-aa5d-b14dac26e63c",
+            "sourceColumn": "Hour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Data source",
+            "dataType": "string",
+            "lineageTag": "d16b66d6-7869-404a-a51d-c80a715ba12f",
+            "sourceColumn": "Data source",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "6e7abbf0-2752-4c24-983a-bb13e8524c24",
+        "measures": [
+          {
+            "name": "Gross Sales",
+            "expression": "SUM('Sales'[Sales amount])",
+            "formatString": "\"£\"#,0.00",
+            "lineageTag": "10894e4a-2304-406e-96b8-a64e0689161e"
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT('Sales'[InvoiceNo])",
+            "formatString": "#,0",
+            "lineageTag": "b8fa19bb-4ae1-46a2-85a5-b3fe6445152b"
+          },
+          {
+            "name": "Customers",
+            "expression": "DISTINCTCOUNTNOBLANK('Sales'[CustomerID])",
+            "formatString": "#,0",
+            "lineageTag": "bba5f945-146b-49df-ba2c-34bdf805172d"
+          },
+          {
+            "name": "Average Order Value",
+            "expression": "DIVIDE([Gross Sales], [Orders])",
+            "formatString": "\"£\"#,0.00",
+            "lineageTag": "01a83cd5-7377-43d6-bb81-cd5591df4657"
+          },
+          {
+            "name": "Repeat Customers",
+            "expression": "COUNTROWS(FILTER(VALUES('Sales'[CustomerID]), NOT ISBLANK('Sales'[CustomerID]) && CALCULATE([Orders]) >= 2)) + 0",
+            "formatString": "#,0",
+            "lineageTag": "9cc5b048-97f8-4aca-ab8b-ca5412277940"
+          },
+          {
+            "name": "One-time Customers",
+            "expression": "[Customers] - [Repeat Customers]",
+            "formatString": "#,0",
+            "lineageTag": "9712b0e3-4b45-420d-9ec3-7d51fb619497"
+          },
+          {
+            "name": "Repeat Customer Rate",
+            "expression": "DIVIDE([Repeat Customers], [Customers])",
+            "formatString": "0.0%",
+            "lineageTag": "d61a6a67-8f7b-45d4-8624-ce2e7d7e23fb"
+          },
+          {
+            "name": "Source Label",
+            "expression": "COALESCE(CALCULATE(SELECTEDVALUE('Sales'[Data source]), REMOVEFILTERS('Sales')), \"Data source\")",
+            "lineageTag": "31108fa1-aee1-4e1c-bd7e-0fb70aa250ce"
+          },
+          {
+            "name": "Top Product Sales",
+            "expression": "VAR TopProducts = TOPN(5, ALLSELECTED('Sales'[Description]), [Gross Sales], DESC, 'Sales'[Description], ASC) RETURN CALCULATE([Gross Sales], KEEPFILTERS(TopProducts))",
+            "formatString": "\"£\"#,0.00",
+            "lineageTag": "226a7448-39db-4b41-9786-cbe9ef96d3c1"
+          },
+          {
+            "name": "Customers by Segment",
+            "expression": [
+              "VAR AsOfDate = INT(MAXX(ALLSELECTED('Sales'), 'Sales'[InvoiceDate]))",
+              "VAR SegmentName = SELECTEDVALUE('RFM'[Segment])",
+              "VAR CustomerMetrics = ADDCOLUMNS(FILTER(VALUES('Sales'[CustomerID]), NOT ISBLANK('Sales'[CustomerID])), \"DaysSince\", AsOfDate - INT(CALCULATE(MAX('Sales'[InvoiceDate]))), \"OrderCount\", CALCULATE([Orders]), \"Spend\", CALCULATE([Gross Sales]))",
+              "RETURN COUNTROWS(FILTER(CustomerMetrics, SWITCH(TRUE(), [DaysSince] > 90, \"At risk\", [OrderCount] >= 3 && [Spend] >= 500, \"High value\", [OrderCount] >= 2, \"Returning\", \"One-time\") = SegmentName)) + 0"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "718e49c4-875a-46e4-8a86-5d2264a5023f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Names = {\"InvoiceNo\", \"StockCode\", \"Description\", \"Quantity\", \"InvoiceDate\", \"UnitPrice\", \"CustomerID\", \"Country\"},",
+                "    Products = {\"Ceramic Mug\", \"Canvas Tote\", \"Glass Lantern\", \"Desk Notebook\", \"Cotton Throw\", \"Tea Tin\", \"Gift Box\"},",
+                "    Countries = {\"United Kingdom\", \"France\", \"Germany\", \"Netherlands\", \"Spain\"},",
+                "    Demo = Table.FromRows(List.Combine(List.Transform({0..12}, (m) =>",
+                "        List.Transform({1..({39,22,25,27,30,32,31,36,37,43,50,66,22}{m})}, (i) =>",
+                "            let d = Date.AddMonths(#date(2010,12,1), m), p = Number.Mod(i*3+m, 7),",
+                "                c = if Number.Mod(i, 9) = 0 then null else Text.From(if Number.Mod(i, 4) = 0 then i else m*100+i)",
+                "            in {Text.From(m*1000+i), Text.From(p+100), Products{p}, 1+Number.Mod(i*7+m,19),",
+                "                #datetime(Date.Year(d), Date.Month(d), 1+Number.Mod(i, if m=12 then 9 else 27), 8+Number.Mod(i*7+m,12), 0, 0),",
+                "                3.5+p*2.25, c, Countries{if Number.Mod(i,3)=0 then 0 else Number.Mod(i+m,5)}} ))), Names),",
+                "    UseSample = CsvPath = \"\",",
+                "    Raw = if UseSample then Demo else Table.PromoteHeaders(Csv.Document(File.Contents(CsvPath), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),",
+                "    Shaped = Table.SelectColumns(Raw, Names),",
+                "    Typed = Table.TransformColumnTypes(Shaped, {{\"InvoiceNo\", type text},{\"StockCode\", type text},{\"Description\", type text},{\"Quantity\", Int64.Type},{\"InvoiceDate\", type datetime},{\"UnitPrice\", Currency.Type},{\"CustomerID\", type text},{\"Country\", type text}}, \"en-US\"),",
+                "    Trimmed = Table.TransformColumns(Typed, {{\"InvoiceNo\", Text.Trim, type text},{\"StockCode\", Text.Trim, type text},{\"CustomerID\", each if _ = null or Text.Trim(_) = \"\" then null else Text.Trim(_), type text}}),",
+                "    Eligible = Table.SelectRows(Trimmed, each [InvoiceNo] <> null and [InvoiceNo] <> \"\" and not Text.StartsWith([InvoiceNo],\"C\",Comparer.OrdinalIgnoreCase) and [InvoiceDate] <> null and [Quantity] <> null and [Quantity] > 0 and [UnitPrice] <> null and [UnitPrice] > 0),",
+                "    Sales = Table.AddColumn(Eligible, \"Sales amount\", each [Quantity]*[UnitPrice], Currency.Type),",
+                "    Month = Table.AddColumn(Sales, \"Month\", each Date.ToText(Date.From([InvoiceDate]), \"yyyy-MM\"), type text),",
+                "    Hour = Table.AddColumn(Month, \"Hour\", each Time.Hour(Time.From([InvoiceDate])), Int64.Type),",
+                "    Source = Table.AddColumn(Hour, \"Data source\", each if UseSample then \"Sample data\" else \"SQL export\", type text)",
+                "in Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "RFM",
+        "columns": [
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "lineageTag": "d5dacfbd-f15b-4376-a223-cd24a958abb0",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "99090b10-b3f3-4423-888a-71d04fd5e293",
+        "partitions": [
+          {
+            "name": "RFM",
+            "mode": "import",
+            "source": {
+              "expression": "let Values = #table(type table [Segment = text], {{\"High value\"}, {\"Returning\"}, {\"One-time\"}, {\"At risk\"}}) in Values",
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
